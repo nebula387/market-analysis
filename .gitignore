@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+
+# Virtual environment
+.venv/
+
+# Large data files (tens of MB — use JSON metadata instead)
+data/raw/*.csv
+data/processed/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/

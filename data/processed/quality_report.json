@@ -1,0 +1,273 @@
+{
+  "generated_at": "2026-05-26T19:46:10.173959+00:00",
+  "total_tickers": 29,
+  "good": [
+    "SBER.ME",
+    "GAZP.ME",
+    "LKOH.ME",
+    "VTBR.ME",
+    "GMKN.ME",
+    "ROSN.ME",
+    "NVTK.ME",
+    "MGNT.ME",
+    "MTSS.ME",
+    "IMOEX.ME",
+    "RTSI.ME",
+    "AAPL",
+    "GLD",
+    "JPM",
+    "MSFT",
+    "QQQ",
+    "SPY",
+    "TLT",
+    "XLE",
+    "XLF",
+    "XOM",
+    "BZ=F",
+    "EURRUB=X",
+    "GC=F",
+    "USDRUB=X",
+    "^GSPC",
+    "^TNX",
+    "^VIX"
+  ],
+  "warning": [],
+  "poor": [
+    "YNDX.ME"
+  ],
+  "per_ticker": {
+    "SBER.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.0741,
+      "total_return_pct": 269.24,
+      "verdict": "good"
+    },
+    "GAZP.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.2329,
+      "total_return_pct": -40.6,
+      "verdict": "good"
+    },
+    "LKOH.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.1817,
+      "total_return_pct": 186.3,
+      "verdict": "good"
+    },
+    "VTBR.ME": {
+      "coverage_pct": 0.9934,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.3158,
+      "total_return_pct": -77.74,
+      "verdict": "good"
+    },
+    "GMKN.ME": {
+      "coverage_pct": 0.9934,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.1927,
+      "total_return_pct": 171.46,
+      "verdict": "good"
+    },
+    "YNDX.ME": {
+      "coverage_pct": 0.5948,
+      "max_gap_days": 1160,
+      "start_date": "2014-06-04",
+      "annualized_vol": null,
+      "total_return_pct": 247.97,
+      "verdict": "poor"
+    },
+    "ROSN.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.1832,
+      "total_return_pct": 43.58,
+      "verdict": "good"
+    },
+    "NVTK.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.2459,
+      "total_return_pct": 497.07,
+      "verdict": "good"
+    },
+    "MGNT.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.2504,
+      "total_return_pct": 5.88,
+      "verdict": "good"
+    },
+    "MTSS.ME": {
+      "coverage_pct": 0.9922,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.1148,
+      "total_return_pct": 0.59,
+      "verdict": "good"
+    },
+    "IMOEX.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.1553,
+      "total_return_pct": 78.59,
+      "verdict": "good"
+    },
+    "RTSI.ME": {
+      "coverage_pct": 0.9936,
+      "max_gap_days": 15,
+      "start_date": "2010-01-11",
+      "annualized_vol": 0.193,
+      "total_return_pct": -26.97,
+      "verdict": "good"
+    },
+    "AAPL": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1357,
+      "total_return_pct": 4715.05,
+      "verdict": "good"
+    },
+    "GLD": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1714,
+      "total_return_pct": 276.65,
+      "verdict": "good"
+    },
+    "JPM": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1941,
+      "total_return_pct": 982.28,
+      "verdict": "good"
+    },
+    "MSFT": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.168,
+      "total_return_pct": 1704.88,
+      "verdict": "good"
+    },
+    "QQQ": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1607,
+      "total_return_pct": 1712.72,
+      "verdict": "good"
+    },
+    "SPY": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.0957,
+      "total_return_pct": 784.85,
+      "verdict": "good"
+    },
+    "TLT": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.0943,
+      "total_return_pct": 52.11,
+      "verdict": "good"
+    },
+    "XLE": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.264,
+      "total_return_pct": 236.08,
+      "verdict": "good"
+    },
+    "XLF": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.102,
+      "total_return_pct": 479.54,
+      "verdict": "good"
+    },
+    "XOM": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.3267,
+      "total_return_pct": 301.37,
+      "verdict": "good"
+    },
+    "BZ=F": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.5036,
+      "total_return_pct": 20.74,
+      "verdict": "good"
+    },
+    "EURRUB=X": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1564,
+      "total_return_pct": 90.56,
+      "verdict": "good"
+    },
+    "GC=F": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1559,
+      "total_return_pct": 302.8,
+      "verdict": "good"
+    },
+    "USDRUB=X": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1424,
+      "total_return_pct": 136.15,
+      "verdict": "good"
+    },
+    "^GSPC": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.099,
+      "total_return_pct": 563.83,
+      "verdict": "good"
+    },
+    "^TNX": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.1754,
+      "total_return_pct": 16.97,
+      "verdict": "good"
+    },
+    "^VIX": {
+      "coverage_pct": 1.0,
+      "max_gap_days": 0,
+      "start_date": "2010-01-04",
+      "annualized_vol": 0.4929,
+      "total_return_pct": -15.17,
+      "verdict": "good"
+    }
+  },
+  "recommendation": "28 tickers good, 0 warnings, 1 poor. Review 1 poor-quality tickers before analysis."
+}

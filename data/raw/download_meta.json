@@ -1,0 +1,53 @@
+{
+  "downloaded_at": "2026-05-26T19:43:18.301325+00:00",
+  "tickers_success": [
+    "SBER.ME",
+    "GAZP.ME",
+    "LKOH.ME",
+    "VTBR.ME",
+    "GMKN.ME",
+    "YNDX.ME",
+    "ROSN.ME",
+    "NVTK.ME",
+    "MGNT.ME",
+    "MTSS.ME",
+    "IMOEX.ME",
+    "RTSI.ME",
+    "SPY",
+    "QQQ",
+    "XLF",
+    "XLE",
+    "GLD",
+    "TLT",
+    "AAPL",
+    "MSFT",
+    "XOM",
+    "JPM",
+    "USDRUB=X",
+    "EURRUB=X",
+    "BZ=F",
+    "GC=F",
+    "^VIX",
+    "^TNX",
+    "^GSPC"
+  ],
+  "tickers_failed": [],
+  "rows_per_group": {
+    "moex_stocks": 4209,
+    "moex_indices": 4114,
+    "us_market": 4123,
+    "macro": 4274
+  },
+  "date_range": {
+    "start": "2010-01-01",
+    "end": "2026-05-26"
+  },
+  "quality_warnings": [
+    {
+      "ticker": "YNDX.ME",
+      "reasons": [
+        "missing=40.3% > 20.0%"
+      ]
+    }
+  ]
+}

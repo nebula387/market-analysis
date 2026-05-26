@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-05-26T21:20:25.113002+00:00",
+  "horizon_days": 5,
+  "target_gain_pct": 1.5,
+  "signals": [
+    {
+      "ticker": "SBER.ME",
+      "as_of": "2026-05-26",
+      "direction": "NEUTRAL",
+      "active": false,
+      "proba_up": 0.1939,
+      "proba_down": 0.0206,
+      "threshold_up": 0.54,
+      "threshold_down": 0.52,
+      "val_prec_up": 0.5,
+      "val_prec_down": 0.3571,
+      "current_close": 320.09
+    },
+    {
+      "ticker": "ROSN.ME",
+      "as_of": "2026-05-26",
+      "direction": "NEUTRAL",
+      "active": false,
+      "proba_up": 0.1841,
+      "proba_down": 0.238,
+      "threshold_up": 0.6,
+      "threshold_down": 0.5,
+      "val_prec_up": 0.5455,
+      "val_prec_down": 0.3899,
+      "current_close": 390.1
+    },
+    {
+      "ticker": "GAZP.ME",
+      "as_of": "2026-05-26",
+      "direction": "NEUTRAL",
+      "active": false,
+      "proba_up": 0.2093,
+      "proba_down": 0.3715,
+      "threshold_up": 0.52,
+      "threshold_down": 0.54,
+      "val_prec_up": 0.5,
+      "val_prec_down": 0.5806,
+      "current_close": 115.53
+    }
+  ]
+}

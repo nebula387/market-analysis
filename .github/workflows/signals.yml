@@ -1,0 +1,51 @@
+name: MOEX Signals
+
+on:
+  schedule:
+    # Every hour Mon–Fri 07:00–16:00 UTC = 10:00–19:00 MSK
+    - cron: '0 7-16 * * 1-5'
+  workflow_dispatch:   # manual trigger
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: pip-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect raw data
+        run: python collector.py
+
+      - name: Aggregate returns
+        run: python aggregator.py
+
+      - name: Generate signals + notify Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python predictor.py
+
+      - name: Commit signals.json
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/signals/signals.json
+          git diff --staged --quiet || git commit -m "signals: $(date -u +%Y-%m-%dT%H:%M)"
+          git push
