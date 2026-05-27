@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import colorlog
+import joblib
 import lightgbm as lgb
 import matplotlib
 matplotlib.use("Agg")
@@ -62,9 +63,10 @@ PREC_TARGET   = 0.58                                 # target precision (58%+ vs
 TRAIN_START   = "2022-01-01"                         # post-sanctions regime
 TRAIN_YEARS   = 4
 
-RETURNS_CSV   = Path("data/processed/returns.csv")
-SIGNALS_DIR   = Path("data/signals")
-NOTEBOOKS_DIR = Path("notebooks")
+RETURNS_CSV    = Path("data/processed/returns.csv")
+SIGNALS_DIR    = Path("data/signals")
+NOTEBOOKS_DIR  = Path("notebooks")
+MODEL_CACHE_DIR = Path("model_cache")
 
 MACRO_TICKERS = ["IMOEX.ME", "BZ=F", "USDRUB=X", "^VIX", "SPY"]
 
@@ -288,6 +290,52 @@ def walk_forward_eval(
     return threshold, val_prec, fold_meta, prec_curve
 
 # ---------------------------------------------------------------------------
+# Model cache (retrain once per day, reuse on subsequent hourly runs)
+# ---------------------------------------------------------------------------
+
+def _cache_stem(ticker: str, date_str: str) -> str:
+    return ticker.replace(".", "_") + "_" + date_str
+
+
+def save_model_cache(ticker: str, date_str: str,
+                     model_up, model_down, meta: dict) -> None:
+    MODEL_CACHE_DIR.mkdir(exist_ok=True)
+    stem = _cache_stem(ticker, date_str)
+    joblib.dump(model_up,   MODEL_CACHE_DIR / f"{stem}_up.pkl")
+    joblib.dump(model_down, MODEL_CACHE_DIR / f"{stem}_down.pkl")
+
+    serializable = {
+        k: v for k, v in meta.items()
+        if not isinstance(v, pd.DataFrame)
+    }
+    serializable["prec_curve_up"]   = meta["prec_curve_up"].reset_index().to_dict("records")
+    serializable["prec_curve_down"] = meta["prec_curve_down"].reset_index().to_dict("records")
+
+    (MODEL_CACHE_DIR / f"{stem}_meta.json").write_text(
+        json.dumps(serializable, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    log.info(f"[{ticker}] models cached for {date_str}")
+
+
+def load_model_cache(ticker: str, date_str: str):
+    """Returns (model_up, model_down, meta) or None on cache miss."""
+    stem  = _cache_stem(ticker, date_str)
+    up_p  = MODEL_CACHE_DIR / f"{stem}_up.pkl"
+    dn_p  = MODEL_CACHE_DIR / f"{stem}_down.pkl"
+    me_p  = MODEL_CACHE_DIR / f"{stem}_meta.json"
+    if not (up_p.exists() and dn_p.exists() and me_p.exists()):
+        return None
+
+    model_up   = joblib.load(up_p)
+    model_down = joblib.load(dn_p)
+    meta = json.loads(me_p.read_text(encoding="utf-8"))
+    meta["prec_curve_up"]   = pd.DataFrame(meta["prec_curve_up"]).set_index("threshold")
+    meta["prec_curve_down"] = pd.DataFrame(meta["prec_curve_down"]).set_index("threshold")
+    log.info(f"[{ticker}] loaded cached models ({date_str})")
+    return model_up, model_down, meta
+
+
+# ---------------------------------------------------------------------------
 # Train final model + predict (UP + DOWN)
 # ---------------------------------------------------------------------------
 
@@ -304,23 +352,48 @@ def train_and_predict(
     """
     log.info(f"[{ticker}] building features...")
     X, y_up, y_down = make_features(ret_df, ticker)
-    log.info(f"[{ticker}] rows={len(X)} pos_up={y_up.mean():.1%} pos_down={y_down.mean():.1%}")
+    today_str = str(ret_df.index[-1].date())
 
-    log.info(f"[{ticker}] walk-forward validation (UP)...")
-    thr_up, vp_up, folds_up, pc_up = walk_forward_eval(X, y_up, label="UP")
+    cached = load_model_cache(ticker, today_str)
+    if cached:
+        model_up, model_down, meta = cached
+        thr_up     = meta["thr_up"];    thr_down   = meta["thr_down"]
+        vp_up      = meta["vp_up"];     vp_down    = meta["vp_down"]
+        folds_up   = meta["folds_up"];  folds_down = meta["folds_down"]
+        pc_up      = meta["prec_curve_up"];  pc_down = meta["prec_curve_down"]
+        pos_rate_up   = meta["pos_rate_up"];  pos_rate_down = meta["pos_rate_down"]
+        train_rows    = meta["train_rows"];   train_period  = meta["train_period"]
+    else:
+        log.info(f"[{ticker}] rows={len(X)} pos_up={y_up.mean():.1%} pos_down={y_down.mean():.1%}")
 
-    log.info(f"[{ticker}] walk-forward validation (DOWN)...")
-    thr_down, vp_down, folds_down, pc_down = walk_forward_eval(X, y_down, label="DOWN")
+        log.info(f"[{ticker}] walk-forward validation (UP)...")
+        thr_up, vp_up, folds_up, pc_up = walk_forward_eval(X, y_up, label="UP")
 
-    cutoff  = X.index[-1] - pd.DateOffset(years=TRAIN_YEARS)
-    X_train = X[X.index >= cutoff]
+        log.info(f"[{ticker}] walk-forward validation (DOWN)...")
+        thr_down, vp_down, folds_down, pc_down = walk_forward_eval(X, y_down, label="DOWN")
 
-    log.info(f"[{ticker}] training final models on {len(X_train)} rows...")
-    model_up = lgb.LGBMClassifier(**LGB_PARAMS)
-    model_up.fit(X_train, y_up[X_train.index], callbacks=[lgb.log_evaluation(-1)])
+        cutoff  = X.index[-1] - pd.DateOffset(years=TRAIN_YEARS)
+        X_train = X[X.index >= cutoff]
+        pos_rate_up   = float(y_up.mean())
+        pos_rate_down = float(y_down.mean())
+        train_rows    = len(X_train)
+        train_period  = f"{X_train.index[0].date()} -> {X_train.index[-1].date()}"
 
-    model_down = lgb.LGBMClassifier(**LGB_PARAMS)
-    model_down.fit(X_train, y_down[X_train.index], callbacks=[lgb.log_evaluation(-1)])
+        log.info(f"[{ticker}] training final models on {train_rows} rows...")
+        model_up = lgb.LGBMClassifier(**LGB_PARAMS)
+        model_up.fit(X_train, y_up[X_train.index], callbacks=[lgb.log_evaluation(-1)])
+
+        model_down = lgb.LGBMClassifier(**LGB_PARAMS)
+        model_down.fit(X_train, y_down[X_train.index], callbacks=[lgb.log_evaluation(-1)])
+
+        save_model_cache(ticker, today_str, model_up, model_down, {
+            "thr_up": thr_up, "thr_down": thr_down,
+            "vp_up": vp_up, "vp_down": vp_down,
+            "folds_up": folds_up, "folds_down": folds_down,
+            "prec_curve_up": pc_up, "prec_curve_down": pc_down,
+            "pos_rate_up": pos_rate_up, "pos_rate_down": pos_rate_down,
+            "train_rows": train_rows, "train_period": train_period,
+        })
 
     proba_up_hist   = pd.Series(model_up.predict_proba(X)[:, 1],   index=X.index, name="proba_up")
     proba_down_hist = pd.Series(model_down.predict_proba(X)[:, 1], index=X.index, name="proba_down")
@@ -369,10 +442,10 @@ def train_and_predict(
         "X":               X,
         "y_up":            y_up,
         "y_down":          y_down,
-        "train_rows":      len(X_train),
-        "train_period":    f"{X_train.index[0].date()} -> {X_train.index[-1].date()}",
-        "pos_rate_up":     float(y_up.mean()),
-        "pos_rate_down":   float(y_down.mean()),
+        "train_rows":      train_rows,
+        "train_period":    train_period,
+        "pos_rate_up":     pos_rate_up,
+        "pos_rate_down":   pos_rate_down,
         "threshold_up":    float(thr_up),
         "threshold_down":  float(thr_down),
         "val_prec_up":     float(vp_up),

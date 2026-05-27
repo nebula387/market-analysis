@@ -8,6 +8,9 @@
 data/raw/*.csv
 data/processed/*.csv
 
+# Trained model cache (regenerated daily, no need in git)
+model_cache/
+
 # Python
 __pycache__/
 *.py[cod]
